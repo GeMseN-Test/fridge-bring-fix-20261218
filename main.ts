@@ -6,9 +6,10 @@ import { copyFileSync, mkdirSync, readFileSync, chmodSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
+// Codex review catch: an empty env value must fall back too, not just unset.
 const botDir =
-  process.env.MAKEFUN_BOT_DIR ?? dirname(fileURLToPath(import.meta.url));
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  process.env.MAKEFUN_BOT_DIR || dirname(fileURLToPath(import.meta.url));
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 const sourcePath = join(botDir, "BOUNTY.json");
 const targetPath = join(outputDir, "BOUNTY.json");
 
